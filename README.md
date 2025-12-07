@@ -120,7 +120,7 @@ termproject/
 
 아래는 실험 결과 그래프이다.
 
-![result](result.png)
+![result](https://raw.githubusercontent.com/lucete-min/stock-term-project/main/result.png)
 
 그래프를 통해 예측 기반 전략이 단순 보유 전략 대비 어느 정도의 성능을 보이는지 확인할 수 있었다.
 

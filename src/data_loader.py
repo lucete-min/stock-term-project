@@ -1,15 +1,27 @@
 import yfinance as yf
 import pandas as pd
-import os
 
 def load_stock_data(ticker, start, end):
-    os.makedirs("data", exist_ok=True)
-    filename = f"data/{ticker}.csv"
+    df = yf.download(
+        tickers=ticker,
+        start=start,
+        end=end,
+        auto_adjust=False,
+        group_by=False,
+        progress=False
+    )
 
-    if os.path.exists(filename):
-        df = pd.read_csv(filename, index_col=0, parse_dates=True)
-    else:
-        df = yf.download(ticker, start=start, end=end)
-        df.to_csv(filename)
+    if ticker in df.columns:
+        df = df.rename(columns={
+            ticker: "Close"
+        })
+
+    if isinstance(df.columns, pd.MultiIndex):
+        df.columns = [c[-1] for c in df.columns]
+    if "Close" not in df.columns and "Adj Close" in df.columns:
+        df["Close"] = df["Adj Close"]
+
+    if "Close" not in df.columns:
+        raise ValueError(f"Close column missing. Columns = {df.columns}")
 
     return df
